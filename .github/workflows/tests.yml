@@ -33,8 +33,10 @@ jobs:
         run: python -m pip install "tox>=4.71.1"
 
       - name: Run tests
+        env:
+          VIRTUALENV_PIP: "26.2.2"
         run: >
-          tox -e "${{ matrix.python }}"
+          tox -r -e "${{ matrix.python }}"
           --override "env_run_base.base_python=python"
 
   lint:
@@ -47,9 +49,11 @@ jobs:
         os: [ubuntu-latest, windows-latest]
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
         with:
           python-version: "3.14"
 
@@ -57,7 +61,9 @@ jobs:
         run: python -m pip install "tox>=4.71.1"
 
       - name: Run lint
-        run: tox -e lint
+        env:
+          VIRTUALENV_PIP: "26.2.2"
+        run: tox -r -e lint
 
   type:
     name: Mypy (${{ matrix.os }})
@@ -69,9 +75,11 @@ jobs:
         os: [ubuntu-latest, windows-latest]
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
         with:
           python-version: "3.14"
 
@@ -79,4 +87,6 @@ jobs:
         run: python -m pip install "tox>=4.71.1"
 
       - name: Run type checking
-        run: tox -e type
+        env:
+          VIRTUALENV_PIP: "26.2.2"
+        run: tox -r -e type
