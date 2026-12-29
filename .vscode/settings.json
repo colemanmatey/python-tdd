@@ -1,0 +1,29 @@
+{
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": "source.toml support.type.property-name.table",
+                "settings": {
+                    "foreground": "#4EC9B0"
+                }
+            },
+            {
+                "scope": "source.toml support.type.property-name.array",
+                "settings": {
+                    "foreground": "#569CD6"
+                }
+            },
+            {
+                "scope": "source.toml constant.other.time",
+                "settings": {
+                    "foreground": "#DCDCAA"
+                }
+            }
+        ]
+    }
+}

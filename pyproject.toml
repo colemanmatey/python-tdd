@@ -1,0 +1,63 @@
+[project]
+name = "automated-testing"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Coleman Matey", email = "colemanmatey@outlook.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+automated-testing = "automated_testing:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "flake8>=7.5.0",
+    "mypy>=2.5.0",
+    "pyclean>=3.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "tox>=4.71.1",
+]
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+addopts = [
+    "--cov=automated_testing",
+    "--cov-report=term",
+]
+
+[tool.flake8]
+files = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["src", "tests"]
+mypy_path = "src"
+explicit_package_bases = true
+strict = true
+
+[tool.tox]
+requires = ["tox>=4.71"]
+env_list = ["3.14", "3.15", "3.16"]
+
+[tool.tox.env_run_base]
+deps = ["pytest", "pytest-cov"]
+commands = [["pytest", "-o", "addopts="]]
+
+[tool.tox.env.lint]
+deps = ["flake8"]
+commands = [["flake8", "."]]
+
+[tool.tox.env.type]
+deps = ["mypy"]
+commands = [["mypy", "."]]
