@@ -10,12 +10,13 @@ permissions:
 
 jobs:
   test:
-    name: Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
 
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python: ["3.14", "3.15", "3.16"]
 
     steps:
@@ -32,13 +33,18 @@ jobs:
         run: python -m pip install "tox>=4.71.1"
 
       - name: Run tests
-        run: |
-          tox -e "${{ matrix.python }}" \
-            --override "env_run_base.base_python=python"
+        run: >
+          tox -e "${{ matrix.python }}"
+          --override "env_run_base.base_python=python"
 
   lint:
-    name: Flake8
-    runs-on: ubuntu-latest
+    name: Flake8 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - uses: actions/checkout@v4
@@ -54,8 +60,13 @@ jobs:
         run: tox -e lint
 
   type:
-    name: Mypy
-    runs-on: ubuntu-latest
+    name: Mypy (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - uses: actions/checkout@v4
