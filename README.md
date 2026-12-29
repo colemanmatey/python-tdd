@@ -1,7 +1,7 @@
 # Automated Testing
 A project that documents my Python Test Driven Development Workflow
 
-[![Tox CI](https://github.com/colemanmatey/python-tdd/actions/workflows/tox.yml/badge.svg)](https://github.com/colemanmatey/python-tdd/actions/workflows/tox.yml)
+[![Tests](https://github.com/colemanmatey/python-tdd/actions/workflows/tests.yml/badge.svg)](https://github.com/colemanmatey/python-tdd/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.14%20%7C%203.15%20%7C%203.16-blue?logo=python&logoColor=white)
 ![pytest](https://img.shields.io/badge/tests-pytest-blue?logo=pytest)
 ![tox-uv](https://img.shields.io/badge/test%20runner-tox--uv-blue)
