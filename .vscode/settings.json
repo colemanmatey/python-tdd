@@ -7,21 +7,125 @@
     "editor.tokenColorCustomizations": {
         "textMateRules": [
             {
-                "scope": "source.toml support.type.property-name.table",
+                "name": "TOML - Table Names",
+                "scope": [
+                    "source.toml support.type.property-name.table",
+                    "entity.name.section.table.toml",
+                    "source.toml meta.table.toml"
+                ],
                 "settings": {
-                    "foreground": "#4EC9B0"
+                    "foreground": "#4FD6BE",
+                    "fontStyle": "bold"
                 }
             },
             {
-                "scope": "source.toml support.type.property-name.array",
+                "name": "TOML - Array Tables",
+                "scope": [
+                    "source.toml support.type.property-name.array",
+                    "entity.name.section.table.array.toml"
+                ],
                 "settings": {
-                    "foreground": "#569CD6"
+                    "foreground": "#75B8FF",
+                    "fontStyle": "bold"
                 }
             },
             {
-                "scope": "source.toml constant.other.time",
+                "name": "TOML - Brackets",
+                "scope": [
+                    "source.toml punctuation.definition.table.toml",
+                    "source.toml punctuation.definition.table.array.toml"
+                ],
                 "settings": {
-                    "foreground": "#DCDCAA"
+                    "foreground": "#788CA8"
+                }
+            },
+            {
+                "name": "TOML - Property Keys",
+                "scope": [
+                    "source.toml support.type.property-name.toml",
+                    "source.toml entity.name.tag.toml",
+                    "source.toml variable.other.key"
+                ],
+                "settings": {
+                    "foreground": "#B9ADFF"
+                }
+            },
+            {
+                "name": "TOML - Strings",
+                "scope": [
+                    "source.toml string.quoted",
+                    "source.toml string.unquoted"
+                ],
+                "settings": {
+                    "foreground": "#A6DEB2"
+                }
+            },
+            {
+                "name": "TOML - String Delimiters",
+                "scope": [
+                    "source.toml punctuation.definition.string.begin",
+                    "source.toml punctuation.definition.string.end"
+                ],
+                "settings": {
+                    "foreground": "#7BC9A6"
+                }
+            },
+            {
+                "name": "TOML - Numbers",
+                "scope": [
+                    "source.toml constant.numeric"
+                ],
+                "settings": {
+                    "foreground": "#FFB86C"
+                }
+            },
+            {
+                "name": "TOML - Booleans",
+                "scope": [
+                    "source.toml constant.language.boolean"
+                ],
+                "settings": {
+                    "foreground": "#FF8FB8",
+                    "fontStyle": "bold"
+                }
+            },
+            {
+                "name": "TOML - Dates and Times",
+                "scope": [
+                    "source.toml constant.other.time",
+                    "source.toml constant.other.date",
+                    "source.toml constant.other.datetime"
+                ],
+                "settings": {
+                    "foreground": "#EBCB8B"
+                }
+            },
+            {
+                "name": "TOML - Comments",
+                "scope": [
+                    "source.toml comment"
+                ],
+                "settings": {
+                    "foreground": "#7F8C9E",
+                    "fontStyle": "italic"
+                }
+            },
+            {
+                "name": "TOML - Operators",
+                "scope": [
+                    "source.toml keyword.operator.assignment"
+                ],
+                "settings": {
+                    "foreground": "#8896AA"
+                }
+            },
+            {
+                "name": "TOML - Escape Sequences",
+                "scope": [
+                    "source.toml constant.character.escape"
+                ],
+                "settings": {
+                    "foreground": "#FF6FAE"
                 }
             }
         ]
