@@ -1,6 +1,6 @@
 [project]
 name = "automated-testing"
-version = "0.1.0"
+version = "0.1.1"
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -18,11 +18,10 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "flake8>=7.5.0",
     "mypy>=2.5.0",
-    "pyclean>=3.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
     "tox>=4.71.1",
 ]
 
@@ -36,8 +35,23 @@ addopts = [
     "--cov-report=term",
 ]
 
-[tool.flake8]
-files = ["src", "tests"]
+[tool.ruff]
+line-length = 79
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+]
+
+ignore = [
+    "E501",  # Disable line-too-long linting; use Ruff formatter
+]
 
 [tool.mypy]
 python_version = "3.14"
@@ -55,8 +69,22 @@ deps = ["pytest", "pytest-cov"]
 commands = [["pytest", "-o", "addopts="]]
 
 [tool.tox.env.lint]
-deps = ["flake8"]
-commands = [["flake8", "."]]
+description = "Check linting and formatting"
+skip_install = true
+deps = ["ruff"]
+commands = [
+    ["ruff", "check", "."],
+    ["ruff", "format", "--check", "."],
+]
+
+[tool.tox.env.format]
+description = "Automatically fix linting and formatting"
+skip_install = true
+deps = ["ruff"]
+commands = [
+    ["ruff", "check", "--fix", "."],
+    ["ruff", "format", "."],
+]
 
 [tool.tox.env.type]
 deps = ["mypy", "pytest"]
