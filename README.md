@@ -2,7 +2,6 @@
 
 A Python project for learning test-driven development (TDD), automated testing, packaging, and code quality. This README is a reference for the project's `pyproject.toml` configuration.
 
-
 [![Tests](https://github.com/colemanmatey/python-tdd/actions/workflows/tests.yml/badge.svg)](https://github.com/colemanmatey/python-tdd/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.14%20%7C%203.15%20%7C%203.16-blue?logo=python&logoColor=white)
 ![pytest](https://img.shields.io/badge/tests-pytest-blue?logo=pytest)
@@ -15,7 +14,6 @@ A Python project for learning test-driven development (TDD), automated testing, 
 [![License](https://img.shields.io/github/license/colemanmatey/python-tdd)](https://github.com/colemanmatey/python-tdd/blob/main/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/colemanmatey/python-tdd)](https://github.com/colemanmatey/python-tdd/commits)
 [![Issues](https://img.shields.io/github/issues/colemanmatey/python-tdd)](https://github.com/colemanmatey/python-tdd/issues)
-
 
 ## Quick start
 
