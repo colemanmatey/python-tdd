@@ -38,7 +38,7 @@ jobs:
           --override "env_run_base.base_python=python"
 
   lint:
-    name: Flake8 (${{ matrix.os }})
+    name: Ruff (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
 
     strategy:
