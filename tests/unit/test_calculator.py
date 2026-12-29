@@ -17,7 +17,10 @@ from automated_testing.calculator import add
         ((), 0),
     ]
 )
-def test_add_method_sums_up_all_arguments(inputs: tuple[int, ...], expected: int) -> None:
+def test_add_method_sums_up_all_arguments(
+        inputs: tuple[int, ...],
+        expected: int
+) -> None:
     """All arguments must sum up"""
     assert add(*inputs) == expected
 
